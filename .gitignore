@@ -1,0 +1,50 @@
+
+# Python - pliki tymczasowe
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Środowiska wirtualne
+.venv/
+venv/
+env/
+
+# Pliki testowe i diagnostyczne
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# Ustawienia edytorów
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Systemowe pliki Ubuntu / Linux
+.DS_Store
+.Trash-*
+.directory
+*~
+
+# Pliki tymczasowe i kopie zapasowe
+*.tmp
+*.bak
+*.old
+*.orig
+
+# Pliki pobrane przez aplikację
+downloads/
+Pobrane/
+
+# Archiwa instalacyjne i paczki
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Lokalne ustawienia
+.env
+.env.*
+
