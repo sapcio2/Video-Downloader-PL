@@ -1,61 +1,51 @@
-# Video Downloader PL
+# Video Downloader PL 2.0
 
-Prosty program graficzny dla systemu Ubuntu, umożliwiający pobieranie materiałów wideo z adresów URL za pomocą `yt-dlp`.
+Prosta aplikacja desktopowa z polskim interfejsem graficznym do pobierania materiałów wideo za pomocą `yt-dlp`.
 
-Interfejs aplikacji jest w języku polskim. Program został przygotowany z myślą o użytkownikach, którzy chcą pobierać materiały bez konieczności korzystania z terminala.
+![Video Downloader PL 2.0 – główne okno aplikacji](screenshot.png)
 
-## Zrzut ekranu
+## Najważniejsze funkcje
 
-![Video Downloader PL – główne okno aplikacji](screenshot.png)
-
-## Funkcje
-
-- Graficzny interfejs w języku polskim.
-- Wklejanie adresu URL ze schowka.
-- Wybór jakości:
-  - najlepsza dostępna,
-  - maksymalnie 1080p,
-  - maksymalnie 720p.
-- Wybór formatu wynikowego: MP4 lub MKV.
+- Pobieranie wielu materiałów z kolejki – jeden po drugim.
+- Wklejanie wielu adresów URL (każdy w osobnej linii).
+- Import listy adresów z pliku TXT.
+- Automatyczne pomijanie powtarzających się adresów URL w kolejce.
+- Usuwanie zaznaczonych pozycji, czyszczenie kolejki i usuwanie zakończonych zadań.
+- Osobny status każdego zadania: oczekuje, pobieranie, zakończono, błąd lub anulowano.
+- Pasek postępu dla pobieranego pliku oraz postęp całej kolejki.
+- Wyświetlanie procentowego postępu, prędkości pobierania i szacowanego czasu do zakończenia (ETA).
+- Możliwość anulowania pobierania i zatrzymania kolejki.
+- Wybór jakości: najlepsza dostępna, 1080p lub 720p.
+- Wybór formatu: MP4 lub MKV.
 - Wybór folderu docelowego.
-- Pasek postępu pobierania.
-- Informacje o przebiegu operacji w oknie logu.
-- Możliwość anulowania pobierania.
-- Automatyczne wykorzystanie FFmpeg do łączenia i remuksowania strumieni audio i wideo.
+- Przewijane okno aplikacji z paskiem przewijania i obsługą kółka myszy.
+- Wykorzystanie FFmpeg do remuksowania materiału do wybranego kontenera, gdy jest to potrzebne.
 
 ## Wymagania
 
-- Ubuntu 26.04 LTS lub kompatybilny system Ubuntu.
+- Ubuntu 26.04 LTS lub kompatybilna dystrybucja Linux.
 - Python 3.
 - Tkinter.
 - FFmpeg.
 - Snap.
-- yt-dlp.
+- `yt-dlp` zainstalowany jako pakiet Snap.
 
 ## Instalacja zależności
 
-Aplikacja korzysta z pakietów Ubuntu oraz wersji `yt-dlp` dostępnej w Snap.
-
-Nie jest wymagane instalowanie pakietów Python przez `pip`.
+Otwórz terminal i wykonaj:
 
 ```bash
 sudo apt update
 sudo apt install -y snapd ffmpeg python3-tk
 ```
 
-Następnie zainstaluj yt-dlp:
+Jeżeli `yt-dlp` nie jest jeszcze zainstalowany:
 
 ```bash
 sudo snap install yt-dlp
 ```
 
-Jeżeli yt-dlp jest już zainstalowany, można go zaktualizować:
-
-```bash
-sudo snap refresh yt-dlp
-```
-
-Aplikacja korzysta z pliku:
+Aplikacja korzysta z programu:
 
 ```text
 /snap/bin/yt-dlp
@@ -63,142 +53,111 @@ Aplikacja korzysta z pliku:
 
 ## Instalacja aplikacji
 
-Pobierz projekt z GitHub lub rozpakuj pobrane archiwum.
-
-Otwórz terminal w folderze projektu.
-
-Nadaj uprawnienia skryptom:
+1. Pobierz lub sklonuj repozytorium.
+2. Otwórz terminal w katalogu `Video-Downloader-PL-2.0`.
+3. Nadaj skryptom prawa do uruchamiania:
 
 ```bash
 chmod +x install.sh verify.sh
 ```
 
-Uruchom instalator:
+4. Uruchom instalator jako zwykły użytkownik (bez `sudo`):
 
 ```bash
 ./install.sh
 ```
 
-**Ważne:** instalator uruchamiaj jako zwykły użytkownik, nie jako `root`. W razie potrzeby system poprosi o hasło administratora podczas instalacji zależności.
-
-Instalator:
-- sprawdza wymagane składniki,
-- instaluje FFmpeg i Tkinter,
-- instaluje lub aktualizuje yt-dlp przez Snap,
-- kopiuje aplikację do katalogu użytkownika,
-- tworzy skrót w menu aplikacji.
+Instalator może poprosić o hasło administratora podczas instalowania pakietów systemowych. Sama aplikacja jest instalowana w katalogu użytkownika i nie wymaga uruchamiania jako root.
 
 ## Uruchamianie
 
-Po instalacji aplikację można uruchomić z menu systemowego.
-
-Można ją również uruchomić z terminala:
+Po instalacji aplikację można uruchomić z menu aplikacji albo poleceniem:
 
 ```bash
-~/.local/bin/video-downloader-pl
+video-downloader-pl-2.0
 ```
 
 ## Weryfikacja instalacji
 
-Po zakończeniu instalacji uruchom:
+W katalogu projektu uruchom:
 
 ```bash
 ./verify.sh
 ```
 
-Skrypt sprawdzi:
-- system operacyjny,
-- dostępność Snap,
-- wersję yt-dlp,
-- dostępność FFmpeg,
-- działanie Python i Tkinter,
-- obecność plików aplikacji,
-- obecność skrótu w menu.
+Skrypt sprawdza między innymi obecność aplikacji, launchera, Pythona, Tkintera, `yt-dlp` i FFmpeg oraz poprawność składni pliku aplikacji.
 
-Skrypt weryfikacyjny nie wprowadza zmian w systemie.
+Jeżeli system zgłosi brak uprawnień do uruchomienia skryptu, wykonaj:
 
-## Lokalizacja aplikacji
-
-Pliki aplikacji są instalowane w katalogu użytkownika:
-
-```text
-~/.local/share/video-downloader-pl/
+```bash
+chmod +x verify.sh
+./verify.sh
 ```
 
-Skrót uruchamiający:
+Można też uruchomić go bezpośrednio przez Bash:
 
-```text
-~/.local/bin/video-downloader-pl
+```bash
+bash verify.sh
 ```
 
-Skrót menu aplikacji:
+## Gdzie instalowana jest aplikacja?
 
-```text
-~/.local/share/applications/video-downloader-pl.desktop
-```
+- Pliki aplikacji: `~/.local/share/video-downloader-pl-2.0/`
+- Launcher: `~/.local/bin/video-downloader-pl-2.0`
+- Skrót w menu: `~/.local/share/applications/video-downloader-pl-2.0.desktop`
+
+Instalacja wersji 2.0 używa osobnych ścieżek i nie powinna nadpisywać instalacji Video Downloader PL 1.0.
 
 ## Rozwiązywanie problemów
 
-### Sprawdzenie yt-dlp
+Sprawdź, czy `yt-dlp` działa:
 
 ```bash
-snap list yt-dlp
+/snap/bin/yt-dlp --version
 ```
 
-### Sprawdzenie FFmpeg
+Sprawdź FFmpeg:
 
 ```bash
 ffmpeg -version
 ```
 
-### Sprawdzenie Tkinter
+Sprawdź Tkinter:
 
 ```bash
 python3 -c "import tkinter; print('Tkinter OK')"
 ```
 
-### Sprawdzenie lokalizacji yt-dlp
+Jeżeli aplikacja nie uruchamia się z menu, spróbuj uruchomić ją z terminala:
 
 ```bash
-ls -l /snap/bin/yt-dlp
+video-downloader-pl-2.0
 ```
 
-### Ręczne uruchomienie aplikacji
+## Odpowiedzialność za pobierane materiały
 
-```bash
-~/.local/bin/video-downloader-pl
-```
-
-Jeżeli aplikacja nie uruchamia się, warto sprawdzić komunikaty błędów w terminalu.
-
-## Bezpieczeństwo i odpowiedzialność
-
-Program jest interfejsem graficznym korzystającym z zewnętrznego narzędzia yt-dlp.
-
-Użytkownik odpowiada za przestrzeganie praw autorskich, warunków korzystania z serwisów oraz obowiązujących przepisów.
-
-Aplikacja nie służy do obchodzenia DRM, zabezpieczeń dostępu ani mechanizmów logowania.
-
-Pobieraj wyłącznie materiały, do których masz odpowiednie uprawnienia i których pobieranie jest dozwolone przez dany serwis.
+Użytkownik odpowiada za przestrzeganie praw autorskich, regulaminów serwisów i obowiązujących przepisów. Pobieraj wyłącznie materiały, do których masz odpowiednie uprawnienia. Projekt nie służy do obchodzenia DRM, zabezpieczeń ani ograniczeń logowania.
 
 ## Wykorzystane projekty
+
+Aplikacja korzysta z następujących otwartych projektów:
 
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp)
 - [FFmpeg](https://ffmpeg.org/)
 - [Python](https://www.python.org/)
 
-Każdy z wymienionych projektów jest rozwijany niezależnie i podlega własnym warunkom licencyjnym.
-
 ## Licencja
 
-Projekt Video Downloader PL jest udostępniany na licencji MIT. Szczegóły znajdują się w pliku `LICENSE`.
+Projekt jest udostępniany na licencji MIT. Szczegóły znajdują się w pliku `LICENSE`.
 
 ## ☕ Wesprzyj projekt
 
-Jeśli Video Downloader PL jest dla Ciebie przydatny i chcesz wesprzeć jego dalszy rozwój, możesz postawić mi wirtualną kawę.
-
-Każde wsparcie pomaga rozwijać projekt, poprawiać jego działanie i dodawać nowe funkcje.
+Jeśli aplikacja jest dla Ciebie przydatna, możesz wesprzeć jej rozwój, stawiając mi kawę:
 
 [![Postaw mi kawę](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Wesprzyj%20projekt-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/inwestor5)
 
-Dziękuję za wsparcie! ❤️
+Dziękuję za każde wsparcie!
+
+---
+
+**Video Downloader PL 2.0** – prosty sposób na pobieranie materiałów wideo w systemie Linux.

@@ -1,99 +1,93 @@
-
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-APP_NAME="Video Downloader PL"
-APP_DIR="$HOME/.local/share/video-downloader-pl"
-BIN_DIR="$HOME/.local/bin"
-DESKTOP_DIR="$HOME/.local/share/applications"
+APP_NAME="Video Downloader PL 2.0"
+APP_DIR="${HOME}/.local/share/video-downloader-pl-2.0"
+BIN_DIR="${HOME}/.local/bin"
+APPLICATIONS_DIR="${HOME}/.local/share/applications"
+LAUNCHER="${BIN_DIR}/video-downloader-pl-2.0"
+DESKTOP_FILE="${APPLICATIONS_DIR}/video-downloader-pl-2.0.desktop"
+
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
-echo "======================================"
-echo " Instalacja Video Downloader PL"
-echo " Ubuntu 26.04 LTS"
-echo "======================================"
+echo "=========================================="
+echo " Instalator Video Downloader PL 2.0"
+echo "=========================================="
+echo
 
-# Nie instaluj aplikacji na koncie root.
-if [[ "$EUID" -eq 0 ]]; then
-    echo "BLAD: Uruchom instalator jako zwykly uzytkownik."
-    echo "Nie wpisuj sudo przed ./install.sh."
-    exit 1
-fi
-
-# Sprawdzenie plikow projektu.
-if [[ ! -f "$SCRIPT_DIR/app.py" ]]; then
-    echo "BLAD: Brak pliku app.py w folderze projektu."
-    exit 1
-fi
-
-echo "[1/5] Aktualizacja listy pakietow..."
-sudo apt update
-
-echo "[2/5] Instalacja wymaganych zaleznosci..."
-sudo apt install -y snapd ffmpeg python3-tk
-
-# Sprawdzenie Snap.
-if ! command -v snap >/dev/null 2>&1; then
-    echo "BLAD: Nie znaleziono polecenia snap."
-    exit 1
-fi
-
-echo "[3/5] Sprawdzanie yt-dlp..."
-
-if snap list yt-dlp >/dev/null 2>&1; then
-    echo "yt-dlp jest juz zainstalowany przez Snap."
-    sudo snap refresh yt-dlp
+# Accept either the final name app.py or the current test name app-2.0.py.
+if [[ -f "${SCRIPT_DIR}/app.py" ]]; then
+    SOURCE_APP="${SCRIPT_DIR}/app.py"
+elif [[ -f "${SCRIPT_DIR}/app-2.0.py" ]]; then
+    SOURCE_APP="${SCRIPT_DIR}/app-2.0.py"
 else
-    echo "Instalowanie yt-dlp przez Snap..."
-    sudo snap install yt-dlp
-fi
-
-# Sprawdzenie programu.
-if [[ ! -x /snap/bin/yt-dlp ]]; then
-    echo "BLAD: Nie znaleziono /snap/bin/yt-dlp."
+    echo "BLAD: Nie znaleziono app.py ani app-2.0.py."
+    echo "Umiesc plik aplikacji w tym samym folderze co install.sh."
     exit 1
 fi
 
-echo "[4/5] Instalacja aplikacji..."
+if ! command -v sudo >/dev/null 2>&1; then
+    echo "BLAD: Brak polecenia sudo. Zainstaluj zaleznosci jako administrator."
+    exit 1
+fi
 
-mkdir -p "$APP_DIR" "$BIN_DIR" "$DESKTOP_DIR"
+echo "[1/5] Instalowanie wymaganych pakietow systemowych..."
+sudo apt-get update
+sudo apt-get install -y ffmpeg python3-tk snapd
 
-install -m 644 "$SCRIPT_DIR/app.py" "$APP_DIR/app.py"
+echo
+echo "[2/5] Sprawdzanie yt-dlp..."
+if [[ ! -x /snap/bin/yt-dlp ]]; then
+    sudo snap install yt-dlp
+else
+    echo "yt-dlp jest juz zainstalowany przez Snap."
+fi
 
-cat > "$BIN_DIR/video-downloader-pl" <<EOF
+if [[ ! -x /snap/bin/yt-dlp ]]; then
+    echo "BLAD: Nie znaleziono /snap/bin/yt-dlp po instalacji."
+    exit 1
+fi
+
+echo
+echo "[3/5] Instalowanie aplikacji w osobnym katalogu wersji 2.0..."
+mkdir -p "${APP_DIR}" "${BIN_DIR}" "${APPLICATIONS_DIR}"
+install -m 0644 "${SOURCE_APP}" "${APP_DIR}/app.py"
+
+echo
+echo "[4/5] Tworzenie launchera..."
+cat > "${LAUNCHER}" <<EOF
 #!/usr/bin/env bash
-exec /usr/bin/python3 "$APP_DIR/app.py" "\$@"
+set -e
+export PATH="/snap/bin:\${PATH}"
+exec /usr/bin/python3 "${APP_DIR}/app.py" "\$@"
 EOF
+chmod 0755 "${LAUNCHER}"
 
-chmod 755 "$BIN_DIR/video-downloader-pl"
-
-echo "[5/5] Tworzenie ikony w menu Ubuntu..."
-
-cat > "$DESKTOP_DIR/video-downloader-pl.desktop" <<EOF
+echo
+echo "[5/5] Dodawanie aplikacji do menu Ubuntu..."
+cat > "${DESKTOP_FILE}" <<EOF
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Video Downloader PL
-Comment=Pobieranie materialow wideo
-Exec=$BIN_DIR/video-downloader-pl
-Icon=applications-internet
+Name=Video Downloader PL 2.0
+Comment=Pobieranie filmow za pomoca yt-dlp
+Exec=${LAUNCHER}
+Icon=video-x-generic
 Terminal=false
-Categories=Network;AudioVideo;
+Categories=AudioVideo;Network;
 StartupNotify=true
 EOF
-
-chmod 644 "$DESKTOP_DIR/video-downloader-pl.desktop"
-
-echo
-echo "======================================"
-echo " INSTALACJA ZAKONCZONA"
-echo "======================================"
-echo "Uruchom Video Downloader PL z menu Ubuntu."
-echo
-echo "yt-dlp:"
-/snap/bin/yt-dlp --version
+chmod 0644 "${DESKTOP_FILE}"
 
 echo
-echo "FFmpeg:"
-ffmpeg -version | head -n 1
-
+echo "=========================================="
+echo " Instalacja zakonczona."
+echo "=========================================="
+echo "Aplikacja: ${APP_DIR}/app.py"
+echo "Launcher:  ${LAUNCHER}"
+echo
+echo "Uruchom z menu Ubuntu: Video Downloader PL 2.0"
+echo "Mozesz tez uruchomic w terminalu:"
+echo "  ${LAUNCHER}"
+echo
+echo "Wersja 1.0 nie zostala zmieniona."
