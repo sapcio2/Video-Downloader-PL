@@ -1,3 +1,9 @@
+> ## ⬇️ Pobierz Video Downloader PL 2.0
+>
+> **[PRZEJDŹ DO POBIERANIA — VIDEO DOWNLOADER PL 2.0](https://github.com/sapcio2/Video-Downloader-PL/releases/latest)**
+>
+> Gotowe pliki aplikacji i instalatora znajdziesz w sekcji **Assets** na stronie wydania.
+> 
 # Video Downloader PL 2.0
 
 Prosta aplikacja desktopowa z polskim interfejsem graficznym do pobierania materiałów wideo za pomocą `yt-dlp`.
