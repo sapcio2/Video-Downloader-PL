@@ -10,6 +10,17 @@ Prosta aplikacja desktopowa z polskim interfejsem graficznym do pobierania mater
 
 ![Video Downloader PL 2.0 – główne okno aplikacji](screenshot.png)
 
+## ⬇️ Pobieranie
+
+**[Pobierz Video Downloader PL 2.0 – najnowsze wydanie](https://github.com/sapcio2/Video-Downloader-PL/releases/latest)**
+
+W sekcji **Assets** pobierz dwa pliki:
+
+- `app-2.0.py`
+- `install.sh`
+
+Umieść oba pliki w tym samym katalogu. Nie trzeba pobierać całego repozytorium.
+
 ## Najważniejsze funkcje
 
 - Pobieranie wielu materiałów z kolejki – jeden po drugim.
@@ -18,7 +29,7 @@ Prosta aplikacja desktopowa z polskim interfejsem graficznym do pobierania mater
 - Automatyczne pomijanie powtarzających się adresów URL w kolejce.
 - Usuwanie zaznaczonych pozycji, czyszczenie kolejki i usuwanie zakończonych zadań.
 - Osobny status każdego zadania: oczekuje, pobieranie, zakończono, błąd lub anulowano.
-- Pasek postępu dla pobieranego pliku oraz postęp całej kolejki.
+- Pasek postępu aktualnie pobieranego pliku.
 - Wyświetlanie procentowego postępu, prędkości pobierania i szacowanego czasu do zakończenia (ETA).
 - Możliwość anulowania pobierania i zatrzymania kolejki.
 - Wybór jakości: najlepsza dostępna, 1080p lub 720p.
@@ -30,50 +41,29 @@ Prosta aplikacja desktopowa z polskim interfejsem graficznym do pobierania mater
 ## Wymagania
 
 - Ubuntu 26.04 LTS lub kompatybilna dystrybucja Linux.
-- Python 3.
-- Tkinter.
-- FFmpeg.
-- Snap.
-- `yt-dlp` zainstalowany jako pakiet Snap.
+- Połączenie z internetem podczas instalacji i pobierania materiałów.
+- Konto użytkownika z możliwością podania hasła administratora, gdy instalator będzie instalował pakiety systemowe.
 
-## Instalacja zależności
+Instalator przygotowuje wymagane zależności, w tym FFmpeg, Tkinter i `yt-dlp` (Snap).
 
-Otwórz terminal i wykonaj:
+## Instalacja
 
-```bash
-sudo apt update
-sudo apt install -y snapd ffmpeg python3-tk
-```
+1. Pobierz z sekcji **Assets** pliki `app-2.0.py` oraz `install.sh`.
+2. Umieść oba pliki w jednym katalogu.
+3. Otwórz terminal w tym katalogu.
+4. Nadaj instalatorowi prawo do uruchamiania:
 
-Jeżeli `yt-dlp` nie jest jeszcze zainstalowany:
+   ```bash
+   chmod +x install.sh
+   ```
 
-```bash
-sudo snap install yt-dlp
-```
+5. Uruchom instalator jako zwykły użytkownik – bez `sudo`:
 
-Aplikacja korzysta z programu:
+   ```bash
+   ./install.sh
+   ```
 
-```text
-/snap/bin/yt-dlp
-```
-
-## Instalacja aplikacji
-
-1. Pobierz lub sklonuj repozytorium.
-2. Otwórz terminal w katalogu `Video-Downloader-PL-2.0`.
-3. Nadaj skryptom prawa do uruchamiania:
-
-```bash
-chmod +x install.sh verify.sh
-```
-
-4. Uruchom instalator jako zwykły użytkownik (bez `sudo`):
-
-```bash
-./install.sh
-```
-
-Instalator może poprosić o hasło administratora podczas instalowania pakietów systemowych. Sama aplikacja jest instalowana w katalogu użytkownika i nie wymaga uruchamiania jako root.
+Instalator może poprosić o hasło administratora podczas instalowania pakietów systemowych. Sama aplikacja jest instalowana w katalogu użytkownika i nie wymaga uruchamiania jako administrator.
 
 ## Uruchamianie
 
@@ -81,29 +71,6 @@ Po instalacji aplikację można uruchomić z menu aplikacji albo poleceniem:
 
 ```bash
 video-downloader-pl-2.0
-```
-
-## Weryfikacja instalacji
-
-W katalogu projektu uruchom:
-
-```bash
-./verify.sh
-```
-
-Skrypt sprawdza między innymi obecność aplikacji, launchera, Pythona, Tkintera, `yt-dlp` i FFmpeg oraz poprawność składni pliku aplikacji.
-
-Jeżeli system zgłosi brak uprawnień do uruchomienia skryptu, wykonaj:
-
-```bash
-chmod +x verify.sh
-./verify.sh
-```
-
-Można też uruchomić go bezpośrednio przez Bash:
-
-```bash
-bash verify.sh
 ```
 
 ## Gdzie instalowana jest aplikacja?
@@ -116,29 +83,21 @@ Instalacja wersji 2.0 używa osobnych ścieżek i nie powinna nadpisywać instal
 
 ## Rozwiązywanie problemów
 
-Sprawdź, czy `yt-dlp` działa:
-
-```bash
-/snap/bin/yt-dlp --version
-```
-
-Sprawdź FFmpeg:
-
-```bash
-ffmpeg -version
-```
-
-Sprawdź Tkinter:
-
-```bash
-python3 -c "import tkinter; print('Tkinter OK')"
-```
-
-Jeżeli aplikacja nie uruchamia się z menu, spróbuj uruchomić ją z terminala:
+Jeżeli aplikacja nie uruchamia się z menu, otwórz terminal i uruchom:
 
 ```bash
 video-downloader-pl-2.0
 ```
+
+Możesz też sprawdzić, czy wymagane programy są dostępne:
+
+```bash
+/snap/bin/yt-dlp --version
+ffmpeg -version
+python3 -c "import tkinter; print('Tkinter OK')"
+```
+
+Jeżeli polecenie `video-downloader-pl-2.0` nie zostanie znalezione, sprawdź, czy katalog `~/.local/bin` jest dostępny w zmiennej `PATH`. Po instalacji może być konieczne ponowne otwarcie terminala lub ponowne zalogowanie się.
 
 ## Odpowiedzialność za pobierane materiały
 
