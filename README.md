@@ -21,6 +21,30 @@ W sekcji **Assets** pobierz dwa pliki:
 
 Umieść oba pliki w tym samym katalogu. Nie trzeba pobierać całego repozytorium.
 
+## Instalacja na Debianie 13 (bez Snap)
+
+Dla Debiana przygotowano osobny wariant instalatora, który korzysta z pakietów APT. Nie wymaga Snap ani instalowania pakietów Python przez pip.
+
+Pobierz oba pliki:
+
+- [app-2.0-debian.py](https://raw.githubusercontent.com/sapcio2/Video-Downloader-PL/main/app-2.0-debian.py)
+- [install-debian.sh](https://raw.githubusercontent.com/sapcio2/Video-Downloader-PL/main/install-debian.sh)
+
+Umieść oba pliki w tym samym katalogu, otwórz terminal w tym katalogu i wykonaj:
+
+```bash
+chmod +x install-debian.sh
+./install-debian.sh
+```
+
+Instalator doinstaluje przez APT: `yt-dlp`, `ffmpeg`, `python3-tk` oraz `xdg-user-dirs`. Poprosi o hasło administratora przez `sudo`. Aplikacja zostanie zainstalowana w katalogu użytkownika i będzie dostępna z menu jako **Video Downloader PL 2.0**.
+
+Uruchomienie z terminala:
+
+```bash
+~/.local/bin/video-downloader-pl-2.0
+```
+
 ## Najważniejsze funkcje
 
 - Pobieranie wielu materiałów z kolejki – jeden po drugim.
